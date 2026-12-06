@@ -1,0 +1,83 @@
+alias taskui="taskwarrior-tui"
+
+alias less="command less -R"
+alias godotcli="godot --headless"
+
+alias updatedb="sudo /usr/libexec/locate.updatedb"
+alias upgrade-spotx="bash <(curl -sSL https://spotx-official.github.io/run.sh) -B -d -f --installmac"
+
+comprebuild() { rm -f ~/.zcompdump; compinit }
+nd-multiopen() { tac "${@}" | while read L; do open "${L#*. }"; done }
+
+# helixはそのままのパスをLSPに渡すが、goplsがパスの大文字小文字の区別を強制してエラーになるのを回避する。
+hx() { PWD="$(pwd -P)" command hx "$@"; }
+
+osuopen() {
+  emulate -LR zsh; setopt NULL_GLOB
+  FL=( ~/Downloads/*.os[zr] )
+  if (( ${#FL} == 0 )); then
+    open -a osu\!
+    return
+  fi
+  open "${FL[@]}"
+}
+
+source ~/sh/qr_tool.sh
+
+alias yabai-restart="yabai --restart-service && skhd --restart-service"
+alias yabai-errlog="tail -f /tmp/yabai_${USER}.err.log"
+alias skhd-errlog="tail -f /tmp/skhd_${USER}.err.log"
+
+if type brew &>/dev/null; then
+  FPATH=$(brew --prefix)/share/zsh-completions:${FPATH}
+  FPATH="$(brew --prefix)/share/zsh/site-functions:${FPATH}"
+  
+  autoload -Uz compinit
+  compinit
+fi
+zstyle ':completion:*' matcher-list '' 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}'
+
+### Zinit
+if [[ ! -f $HOME/.local/share/zinit/zinit.git/zinit.zsh ]]; then
+  print -P "%F{33} %F{220}Installing %F{33}ZDHARMA-CONTINUUM%F{220} Initiative Plugin Manager (%F{33}zdharma-continuum/zinit%F{220})…%f"
+  command mkdir -p "$HOME/.local/share/zinit" && command chmod g-rwX "$HOME/.local/share/zinit"
+  command git clone https://github.com/zdharma-continuum/zinit "$HOME/.local/share/zinit/zinit.git" && \
+    print -P "%F{33} %F{34}Installation successful.%f%b" || \
+    print -P "%F{160} The clone has failed.%f%b"
+fi
+source "$HOME/.local/share/zinit/zinit.git/zinit.zsh"
+autoload -Uz _zinit
+(( ${+_comps} )) && _comps[zinit]=_zinit
+
+zinit light-mode for \
+  zdharma-continuum/zinit-annex-as-monitor \
+  zdharma-continuum/zinit-annex-bin-gem-node \
+  zdharma-continuum/zinit-annex-patch-dl \
+  zdharma-continuum/zinit-annex-rust
+zinit light-mode wait lucid for \
+  OMZP::alias-finder \
+  OMZP::command-not-found \
+  OMZP::zsh-interactive-cd \
+  OMZP::taskwarrior \
+  OMZP::web-search
+
+zinit light-mode wait lucid depth=1 for Giammarco-Ferranti/deja
+
+eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/$([[ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" != "Dark" ]] && echo light || echo dark).omp.yaml)"
+
+export PATH="/opt/homebrew/opt/unzip/bin:${PATH}"
+alias gls="gls --hyperlink=auto"
+
+export PNPM_HOME="${HOME}/Library/pnpm"
+case ":${PATH}:" in
+  *":${PNPM_HOME}:"*) ;;
+  *) export PATH="${PNPM_HOME}:${PATH}" ;;
+esac
+
+export PATH="${HOME}/.local/bin:${PATH}"
+
+export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
+export LDFLAGS="-L/opt/homebrew/opt/llvm/lib"
+export CPPFLAGS="-I/opt/homebrew/opt/llvm/include"
+
+export PATH=/opt/homebrew/opt/openjdk/bin:$PATH
