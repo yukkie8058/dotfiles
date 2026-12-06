@@ -1,0 +1,57 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  {
+    "context": "Terminal",
+    "bindings": { "f1": ["terminal::SendKeystroke", "f1"] },
+  },
+  {
+    "context": "Terminal",
+    "bindings": { "f2": ["terminal::SendKeystroke", "f2"] },
+  },
+  {
+    "context": "Terminal",
+    "bindings": { "f3": ["terminal::SendKeystroke", "f3"] },
+  },
+  {
+    "context": "Terminal",
+    "bindings": { "f4": ["terminal::SendKeystroke", "f4"] },
+  },
+  {
+    "context": "Terminal",
+    "bindings": { "f5": ["terminal::SendKeystroke", "f5"] },
+  },
+  {
+    "context": "Terminal",
+    "bindings": { "f6": ["terminal::SendKeystroke", "f6"] },
+  },
+  {
+    "context": "Terminal",
+    "bindings": { "f7": ["terminal::SendKeystroke", "f7"] },
+  },
+  {
+    "context": "Terminal",
+    "bindings": { "f8": ["terminal::SendKeystroke", "f8"] },
+  },
+  {
+    "context": "Terminal",
+    "bindings": { "f9": ["terminal::SendKeystroke", "f9"] },
+  },
+  {
+    "context": "Terminal",
+    "bindings": { "f10": ["terminal::SendKeystroke", "f10"] },
+  },
+  {
+    "context": "Terminal",
+    "bindings": { "f11": ["terminal::SendKeystroke", "f11"] },
+  },
+  {
+    "context": "Terminal",
+    "bindings": { "f12": ["terminal::SendKeystroke", "f12"] },
+  },
+]
